@@ -1,0 +1,98 @@
+/* works.html 専用スタイル（元: page-works.php 内の <style>） */
+.zp-works{
+  --bg:#0d0d0d; --bg2:#161616; --fg:#f7f5f2; --fg55:rgba(247,245,242,.55);
+  --fg45:rgba(247,245,242,.45); --line:rgba(247,245,242,.1); --red:#e8001a;
+  --red12:rgba(232,0,26,.12); --green:#2ecc71;
+}
+.zp-works{display:block;width:100%;max-width:none;margin:0;padding:0}
+.zp-works section,.zp-works article,.zp-works div,.zp-works p,.zp-works h1,.zp-works h2,.zp-works h3,.zp-works span,.zp-works small,.zp-works b,.zp-works button,.zp-works a{margin:0;padding:0;border:0;background:none;max-width:none;width:auto;float:none;position:static;box-sizing:border-box;font-family:inherit;line-height:inherit;letter-spacing:normal;text-align:left;color:inherit;box-shadow:none;border-radius:0;text-transform:none}
+.zp-works img{max-width:100%;height:auto;display:block;border:0;border-radius:0;box-shadow:none}
+.zp-works section,.zp-works article,.zp-works div{display:block;flex:none;grid-area:auto;min-width:0}
+.zp-works p,.zp-works h1,.zp-works h2,.zp-works h3{display:block}
+
+.zp-works *{margin:0;padding:0;box-sizing:border-box}
+.zp-works{scroll-behavior:smooth}
+.zp-works{background:var(--bg);color:var(--fg);font-family:"Noto Sans JP",sans-serif;font-weight:300;line-height:1.8}
+.zp-works img{max-width:100%}
+.zp-works a{color:inherit;text-decoration:none}
+.zp-works .zpw-bebas{font-family:"Bebas Neue",sans-serif;font-weight:700}
+.zp-works .zpw-dm{font-family:"DM Sans",sans-serif;letter-spacing:.13em}
+.zp-works .zpw-wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.zp-works .zpw-hero{padding:110px 0 80px;position:relative;overflow:hidden}
+.zp-works .zpw-hero::after{content:"WORKS";position:absolute;right:-30px;bottom:-60px;font-family:"Bebas Neue";font-size:26vw;color:rgba(247,245,242,.03);line-height:1;pointer-events:none}
+.zp-works .zpw-eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.3em;color:var(--red);margin-bottom:22px}
+.zp-works .zpw-eyebrow::before{content:"";width:28px;height:2px;background:var(--red)}
+.zp-works .zpw-hero h1{font-family:"Bebas Neue";font-size:clamp(48px,8vw,96px);line-height:1.05;letter-spacing:.02em}
+.zp-works .zpw-hero h1 .zpw-red{color:var(--red)}
+.zp-works .zpw-hero p{margin-top:26px;max-width:660px;color:var(--fg55);font-size:15px}
+.zp-works .zpw-stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.zp-works .zpw-stats .zpw-wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.zp-works .zpw-stat{padding:44px 20px;text-align:center;border-left:1px solid var(--line)}
+.zp-works .zpw-stat:first-child{border-left:0}
+.zp-works .zpw-stat b{display:block;font-family:"Bebas Neue";font-size:56px;font-weight:700;line-height:1}
+.zp-works .zpw-stat b span{color:var(--red)}
+.zp-works .zpw-stat small{display:block;margin-top:10px;font-size:12px;color:var(--fg55);letter-spacing:.1em}
+.zp-works .zpw-sec{padding:100px 0}
+.zp-works .zpw-sec h2{font-family:"Bebas Neue";font-size:clamp(34px,5vw,48px);letter-spacing:.03em}
+.zp-works .zpw-sec .zpw-sub{color:var(--fg45);font-size:13px;margin-top:6px;letter-spacing:.15em}
+.zp-works .zpw-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:40px 0 50px}
+.zp-works .zpw-tab{background:none;border:1px solid var(--line);color:var(--fg55);padding:10px 22px;font-size:13px;font-family:"Noto Sans JP";cursor:pointer;transition:.3s;letter-spacing:.08em}
+.zp-works .zpw-tab:hover{border-color:var(--fg55);color:var(--fg)}
+.zp-works .zpw-tab.zpw-on{background:var(--red);border-color:var(--red);color:var(--fg)}
+.zp-works .zpw-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.zp-works .zpw-card{background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .3s,border-color .3s}
+.zp-works .zpw-card:hover{transform:translateY(-4px);border-color:rgba(232,0,26,.5)}
+.zp-works .zpw-shot{position:relative;background:#0a0a0a;border-bottom:1px solid var(--line);aspect-ratio:16/10;overflow:hidden}
+.zp-works .zpw-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
+.zp-works .zpw-card:hover .zpw-shot img{transform:scale(1.04)}
+.zp-works .zpw-badge{position:absolute;top:12px;left:12px;background:var(--red);font-size:10px;letter-spacing:.15em;padding:4px 10px;font-family:"DM Sans";z-index:2}
+.zp-works .zpw-cbody{padding:28px;flex:1;display:flex;flex-direction:column}
+.zp-works .zpw-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.zp-works .zpw-meta span{font-size:11px;color:var(--fg55);border:1px solid var(--line);padding:3px 10px;letter-spacing:.08em}
+.zp-works .zpw-card h3{font-size:17px;font-weight:500;line-height:1.5}
+.zp-works .zpw-card .zpw-desc{font-size:13px;color:var(--fg55);margin-top:12px}
+.zp-works .zpw-wall{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.zp-works .zpw-cell{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 10px;text-align:center}
+.zp-works .zpw-cell b{display:block;font-size:13px;font-weight:400;letter-spacing:.05em}
+.zp-works .zpw-cell small{display:block;color:var(--fg45);font-size:11px;margin-top:4px;font-family:"DM Sans"}
+.zp-works .zpw-clients{margin-top:50px;border-top:1px solid var(--line);padding-top:34px}
+.zp-works .zpw-clients p{font-size:12px;color:var(--fg45);line-height:2.2;letter-spacing:.05em}
+.zp-works .zpw-clients p b{color:var(--fg55);font-weight:400}
+.zp-works .zpw-note{background:var(--red12);border-left:3px solid var(--red);padding:26px 30px;margin-top:60px;font-size:13px;color:var(--fg55)}
+.zp-works .zpw-note b{color:var(--fg);font-weight:500}
+.zp-works .zpw-cta{padding:120px 0;text-align:center;border-top:1px solid var(--line)}
+.zp-works .zpw-cta h2{font-family:"Bebas Neue";font-size:clamp(40px,6vw,64px)}
+.zp-works .zpw-cta p{color:var(--fg55);font-size:14px;margin-top:14px}
+.zp-works .zpw-btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);padding:18px 44px;font-size:14px;font-weight:500;margin-top:36px;transition:opacity .3s}
+.zp-works .zpw-btn:hover{opacity:.85}
+@media(max-width:960px){
+.zp-works .zpw-cases{grid-template-columns:repeat(2,1fr)}
+.zp-works .zpw-wall{grid-template-columns:repeat(3,1fr)}
+.zp-works .zpw-stats .zpw-wrap{grid-template-columns:repeat(2,1fr)}
+.zp-works .zpw-stat:nth-child(3){border-left:0}
+.zp-works .zpw-stat{border-top:1px solid var(--line)}
+.zp-works .zpw-stat:nth-child(-n+2){border-top:0}
+}
+@media(max-width:640px){
+.zp-works .zpw-cases{grid-template-columns:1fr}
+.zp-works .zpw-wall{grid-template-columns:repeat(2,1fr)}
+.zp-works .zpw-sec{padding:64px 0}
+.zp-works .zpw-hero{padding:70px 0 50px}
+}
+
+/* ===== スマホ対応（追加分） ===== */
+@media (max-width: 640px) {
+  .zp-works .zpw-wrap { padding: 0 20px; }
+  .zp-works .zpw-hero h1 { font-size: clamp(34px, 10vw, 48px); }
+  .zp-works .zpw-hero p { font-size: 14px; }
+  .zp-works .zpw-stat { padding: 28px 10px; }
+  .zp-works .zpw-stat b { font-size: 34px; }
+  .zp-works .zpw-stat small { font-size: 11px; letter-spacing: .04em; }
+  .zp-works .zpw-tabs { margin: 28px 0 32px; gap: 8px; }
+  .zp-works .zpw-tab { padding: 9px 16px; font-size: 12px; }
+  .zp-works .zpw-cbody { padding: 22px; }
+  .zp-works .zpw-cell { padding: 18px 8px; }
+  .zp-works .zpw-note { padding: 20px; margin-top: 40px; }
+  .zp-works .zpw-cta { padding: 80px 0; }
+  .zp-works .zpw-btn { width: 100%; justify-content: center; padding: 18px 24px; }
+}

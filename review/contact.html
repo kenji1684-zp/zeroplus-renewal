@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>無料相談・お問い合わせ | 株式会社ZERO PLUS</title>
+<meta name="description" content="株式会社ZERO PLUSへの無料相談・お問い合わせフォーム。">
+<meta name="theme-color" content="#0d0d0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-contact">
+<main id="zeroplus-top" class="contact-page">
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<!-- HEADER -->
+<header>
+<a class="logo" href="index.html"><img alt="ZEROPLUS" class="logo-img" src="images/logo.png"/></a>
+<nav>
+<a href="index.html#services">サービス</a>
+<a href="index.html#about">私たちについて</a>
+<a href="works.html">実績紹介</a>
+<a href="index.html#company">会社概要</a>
+<a href="index.html#access">アクセス</a>
+<a class="nav-cta" href="contact.html">無料相談</a>
+</nav>
+<button aria-label="メニューを開く" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+</header>
+
+<section class="contact-form-sec">
+<div class="contact-form-inner">
+<p class="section-label reveal">Contact</p>
+<h2 class="section-title reveal">無料相談<br/>フォーム</h2>
+
+<!-- 送信完了表示（?sent=1 のとき js/contact.js で表示） -->
+
+<div class="form-thanks reveal" id="formThanks" hidden>
+<p class="thanks-num">✓</p>
+<h3>送信が完了しました</h3>
+<p>お問い合わせありがとうございます。<br/>内容を確認のうえ、担当者より2営業日以内にご連絡いたします。</p>
+<a class="btn-primary" href="index.html">TOPへ戻る</a>
+</div>
+
+<!-- フォーム本体 -->
+<div id="formWrap">
+
+<!-- STEP INDICATOR -->
+<div class="wiz-steps reveal">
+<span class="wiz-step is-active" data-ind="1"><em>01</em>ご相談内容</span>
+<span class="wiz-line"></span>
+<span class="wiz-step" data-ind="2"><em>02</em>お客様情報</span>
+</div>
+
+<form action="https://zeroplustokushima.co.jp/wp-admin/admin-post.php" id="zpContactForm" method="post" novalidate>
+<input name="action" type="hidden" value="zeroplus_contact"/>
+<!-- 本番(WordPress)ではここに nonce が自動出力されます -->
+<input class="zp-hp" name="zp_website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true"/>
+<input id="zpCategory" name="zp_category" type="hidden"/>
+<input id="zpServices" name="zp_services" type="hidden"/>
+<input id="zpTiming" name="zp_timing" type="hidden"/>
+
+<!-- STEP 1 -->
+<div class="step-panel on-step" id="step1">
+<div class="field-block" id="fb-category">
+<div class="fl-label">ご相談カテゴリ <span class="req">必須</span></div>
+<div class="chip-group" data-multi="0" data-target="zpCategory">
+<button class="chip" type="button">新規Webサイト制作</button>
+<button class="chip" type="button">サイトリニューアル</button>
+<button class="chip" type="button">MEO対策</button>
+<button class="chip" type="button">SNS運用</button>
+<button class="chip" type="button">AI・DX支援</button>
+<button class="chip" type="button">IT講習</button>
+<button class="chip" type="button">その他</button>
+</div>
+<span class="err">いずれかをお選びください。</span>
+</div>
+
+<div class="field-block" id="fb-services">
+<div class="fl-label">ご興味のあるサービス <span class="req">必須</span> <span class="multi">(複数選択可)</span></div>
+<div class="chip-group" data-multi="1" data-target="zpServices">
+<button class="chip" type="button">Googleビジネスプロフィール活用</button>
+<button class="chip" type="button">Webサイト制作</button>
+<button class="chip" type="button">ECサイト制作</button>
+<button class="chip" type="button">SNS代行サービス</button>
+<button class="chip" type="button">AI活用・DXコンサル</button>
+<button class="chip" type="button">IT講習・社内内製化</button>
+<button class="chip" type="button">未定・相談したい</button>
+</div>
+<span class="err">1つ以上お選びください。</span>
+</div>
+
+<div class="field-block" id="fb-timing">
+<div class="fl-label">ご希望時期 <span class="req">必須</span></div>
+<div class="chip-group" data-multi="0" data-target="zpTiming">
+<button class="chip" type="button">すぐにでも</button>
+<button class="chip" type="button">1〜3ヶ月以内</button>
+<button class="chip" type="button">半年以内</button>
+<button class="chip" type="button">1年以内</button>
+<button class="chip" type="button">時期未定</button>
+</div>
+<span class="err">いずれかをお選びください。</span>
+</div>
+
+<div class="wiz-nav">
+<span class="wiz-hint">次へお進みください</span>
+<button class="btn-primary" id="toStep2" type="button">連絡先入力へ →</button>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step-panel" id="step2">
+<div class="form-half">
+<div class="form-row">
+<label for="f-company">会社名・団体名 <span class="opt">任意</span></label>
+<input id="f-company" name="zp_company" placeholder="例:株式会社○○" type="text"/>
+</div>
+<div class="form-row">
+<label for="f-name">お名前 <span class="req">必須</span></label>
+<input data-required id="f-name" name="zp_name" placeholder="例:徳島 太郎" type="text"/>
+<span class="err">お名前をご入力ください。</span>
+</div>
+</div>
+
+<div class="form-half">
+<div class="form-row">
+<label for="f-tel">電話番号 <span class="req">必須</span></label>
+<input data-required id="f-tel" name="zp_tel" placeholder="例:088-626-7588" type="tel"/>
+<span class="err">正しい電話番号をご入力ください。</span>
+</div>
+<div class="form-row">
+<label for="f-email">メールアドレス <span class="req">必須</span></label>
+<input data-required id="f-email" name="zp_email" placeholder="例:info@example.co.jp" type="email"/>
+<span class="err">正しいメールアドレスをご入力ください。</span>
+</div>
+</div>
+
+<div class="form-row">
+<label for="f-msg">ご相談内容 <span class="opt">任意</span></label>
+<textarea id="f-msg" name="zp_message" placeholder="現在の課題・ご希望・ご予算感など、お気軽にご記入ください。"></textarea>
+</div>
+
+<div class="privacy-row" id="privacyRow">
+<input id="privacy" type="checkbox"/>
+<label for="privacy"><a href="privacy.html" target="_blank">プライバシーポリシー</a>に同意して送信します</label>
+<span class="err">プライバシーポリシーへの同意が必要です。</span>
+</div>
+
+<div class="wiz-nav">
+<button class="btn-back" id="backStep1" type="button">← 戻る</button>
+<button class="btn-primary" type="submit">無料相談を送信 →</button>
+</div>
+</div>
+</form>
+
+</div><!-- /#formWrap -->
+</div>
+</section>
+
+<footer>
+<a class="footer-logo" href="index.html"><img alt="ZEROPLUS" class="logo-img" src="images/logo.png"/></a>
+<div class="footer-links">
+<a href="privacy.html">プライバシーポリシー</a>
+<a href="contact.html">お問い合わせ</a>
+</div>
+<p class="footer-copy">© 2024 株式会社ZERO PLUS. All rights reserved.</p>
+</footer>
+</main>
+
+
+<script src="js/main.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/review.js?v=202612011814" defer></script>
+</body>
+</html>
