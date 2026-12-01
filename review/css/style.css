@@ -273,10 +273,10 @@
     margin-bottom: 24px; font-size: 20px;
   }
   .service-name { font-size: 20px; font-weight: 500; margin-bottom: 12px; letter-spacing: 0.02em; }
-  .service-desc { font-size: 14px; line-height: 1.8; color: rgba(247,245,242,0.45); }
+  .service-desc { font-size: 16px; line-height: 1.8; color: rgba(247,245,242,0.45); }
   .service-tag {
     display: inline-block; margin-top: 20px;
-    font-family: 'DM Sans', sans-serif; font-size: 11px;
+    font-family: 'DM Sans', sans-serif; font-size: 13px;
     letter-spacing: 0.15em; text-transform: uppercase;
     color: var(--red); border: 1px solid rgba(232,0,26,0.35);
     padding: 4px 12px; border-radius: 100px;
