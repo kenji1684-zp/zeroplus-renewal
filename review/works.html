@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/works.css?v=202612071515">
+<link rel="stylesheet" href="css/works.css?v=202612071615">
 </head>
 <body class="page-works">
 
@@ -36,11 +36,20 @@
 <!-- HERO -->
 <section class="zpw-hero">
   <div class="zpw-wrap">
-    <div class="zpw-eyebrow zpw-dm">WORKS — MEO RESULTS</div>
-    <h1 class="zpw-bebas">数字で証明する、<br><span class="zpw-red">MEO</span>の実績。</h1>
-    <p>徳島を中心に、飲食・塗装・建築・美容・小売まで142拠点のGoogleビジネスプロフィールを運用支援。「マップで見つかる」を、売上につながる集客に変えてきました。</p>
+    <div class="zpw-eyebrow zpw-dm">WORKS — RESULTS</div>
+    <h1 class="zpw-bebas">地図・サイト・広告で、<br><span class="zpw-red">集客</span>の実績。</h1>
+    <p>MEO対策・Webサイト制作・Web広告。徳島の中小企業の「見つけてもらう」から「問い合わせ」までを、3つの方向から支えてきました。</p>
+    <div class="zpw-mtabs" role="tablist" aria-label="実績の種類">
+      <button type="button" class="zpw-mtab" role="tab" id="zpw-t-meo" data-key="meo" aria-controls="zpw-p-meo" aria-selected="true"><b>MEO対策</b><small>MEO</small></button>
+      <button type="button" class="zpw-mtab" role="tab" id="zpw-t-web" data-key="web" aria-controls="zpw-p-web" aria-selected="false" tabindex="-1"><b>Webサイト制作</b><small>WEBSITE</small></button>
+      <button type="button" class="zpw-mtab" role="tab" id="zpw-t-ads" data-key="ads" aria-controls="zpw-p-ads" aria-selected="false" tabindex="-1"><b>Web広告</b><small>ADVERTISING</small></button>
+    </div>
   </div>
 </section>
+
+<!-- MEO -->
+<div class="zpw-panel" id="zpw-p-meo" role="tabpanel" aria-labelledby="zpw-t-meo">
+<div class="zpw-wrap zpw-pintro"><p>徳島を中心に、飲食・塗装・建築・美容・小売まで142拠点のGoogleビジネスプロフィールを運用支援。「マップで見つかる」を、売上につながる集客に変えてきました。</p></div>
 
 <!-- STATS -->
 <section class="zpw-stats">
@@ -379,6 +388,58 @@
   </div>
 </section>
 
+</div>
+
+<!-- WEB PRODUCTION -->
+<div class="zpw-panel" id="zpw-p-web" role="tabpanel" aria-labelledby="zpw-t-web" hidden>
+<section class="zpw-sec">
+  <div class="zpw-wrap">
+    <div class="zpw-eyebrow zpw-dm">WEBSITE PRODUCTION</div>
+    <h2 class="zpw-bebas">Webサイト制作実績</h2>
+    <p class="zpw-sub">DESIGN × WORDPRESS × MEASUREMENT</p>
+    <p class="zpw-lead">集客につながるWebサイトを、構成の設計からデザイン、WordPressでの構築、アクセス解析の設定まで一貫して制作しています。</p>
+    <div class="zpw-cases" style="margin-top:44px">
+
+      <article class="zpw-card" data-c="web">
+        <div class="zpw-shot"><span class="zpw-badge zpw-dm">LANDING PAGE</span><img src="images/works/ecolease-lp.jpg" alt="株式会社エコリース 設備レンタルLPのトップ画面" loading="lazy"></div>
+        <div class="zpw-cbody">
+          <div class="zpw-meta"><span>設備レンタル</span><span>徳島県板野町</span></div>
+          <h3>株式会社エコリース 設備レンタルLP</h3>
+          <p class="zpw-desc">プレハブ・仮設住宅向け設備レンタルの集客用ランディングページ。工場・建設現場・イベントの用途別ページを備え、問い合わせまでの導線を設計しました。</p>
+          <div class="zpw-meta zpw-scope"><span>WordPress構築</span><span>用途別ページ×3</span><span>スマホ対応</span><span>GTM計測設定</span></div>
+        </div>
+        <a class="zpw-cardlink" href="https://ecolease-koukoku-lp.jp/" target="_blank" rel="noopener" aria-label="株式会社エコリース 設備レンタルLP（サイトを開く）"></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- WEB ADVERTISING -->
+<div class="zpw-panel" id="zpw-p-ads" role="tabpanel" aria-labelledby="zpw-t-ads" hidden>
+<section class="zpw-sec">
+  <div class="zpw-wrap">
+    <div class="zpw-eyebrow zpw-dm">WEB ADVERTISING</div>
+    <h2 class="zpw-bebas">Web広告運用実績</h2>
+    <p class="zpw-sub">PLANNING × OPERATION × REPORTING</p>
+    <div class="zpw-adbox">
+      <div class="zpw-adnum"><b><span>○</span>件</b><small>Web広告の取り扱い実績</small></div>
+      <div class="zpw-addesc">
+        <p>Google広告をはじめとするWeb広告の運用を代行しています。地域と業種に合わせた設計から、毎月のレポートでの改善提案まで一貫して対応します。</p>
+        <ul>
+          <li>キーワード・配信地域の設計</li>
+          <li>広告文・バナーの作成</li>
+          <li>計測タグの設置・コンバージョン設定</li>
+          <li>月次レポートと改善提案</li>
+        </ul>
+      </div>
+    </div>
+    <div class="zpw-note"><b>※ 掲載について:</b> 広告の成果数値・クライアント名は、守秘義務のため掲載していません。</div>
+  </div>
+</section>
+</div>
+
 <!-- CTA -->
 <section class="zpw-cta">
   <div class="zpw-wrap">
@@ -401,7 +462,7 @@
 
 
 <script src="js/main.js"></script>
-<script src="js/works.js?v=202612071515"></script>
+<script src="js/works.js?v=202612071615"></script>
 <script src="js/review.js?v=202612011825" defer></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll(".zp-works .zpw-tab").forEach(function (t) { t.classList.remove("zpw-on"); });
     b.classList.add("zpw-on");
     var f = b.dataset.f;
-    document.querySelectorAll(".zp-works .zpw-card").forEach(function (c) {
+    document.querySelectorAll("#zpw-p-meo .zpw-card").forEach(function (c) {
       c.style.display = (f === "all" || c.dataset.c === f) ? "flex" : "none";
     });
   });
@@ -59,3 +59,37 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 /* CLIENT-LIST-JS:END */
+/* WORKS-TABS-JS:START */
+document.addEventListener("DOMContentLoaded", function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".zp-works .zpw-mtab"));
+  if (!tabs.length) return;
+  function show(key, push) {
+    var found = false;
+    tabs.forEach(function (t) {
+      var on = t.dataset.key === key;
+      if (on) found = true;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      var p = document.getElementById(t.getAttribute("aria-controls"));
+      if (p) p.hidden = !on;
+    });
+    if (!found) return show("meo", false);
+    if (push && history.replaceState) history.replaceState(null, "", "#" + key);
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { show(t.dataset.key, true); });
+    t.addEventListener("keydown", function (e) {
+      var n = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!n) return;
+      var x = tabs[(i + n + tabs.length) % tabs.length];
+      x.focus(); show(x.dataset.key, true);
+    });
+  });
+  var h = (location.hash || "").replace("#", "");
+  show(["meo", "web", "ads"].indexOf(h) >= 0 ? h : "meo", false);
+  window.addEventListener("hashchange", function () {
+    var k = location.hash.replace("#", "");
+    if (["meo", "web", "ads"].indexOf(k) >= 0) show(k, false);
+  });
+});
+/* WORKS-TABS-JS:END */
