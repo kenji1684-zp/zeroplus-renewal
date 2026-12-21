@@ -937,6 +937,9 @@ img { max-width: 100%; }
 .news-body ul, .news-body ol { padding-left: 1.5em; }
 .news-body a { color: var(--white); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
 .news-body img { max-width: 100%; height: auto; }
+.news-sns { display: flex; align-items: center; gap: 18px; margin-top: 52px; padding-top: 28px; font-size: 14px; border-top: 1px solid rgba(247,245,242,.22); }
+.news-sns a { padding: 10px 24px; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--white); text-decoration: none; border: 1px solid var(--red); border-radius: 100px; transition: background .3s; }
+.news-sns a:hover { background: var(--red); }
 @media (max-width: 768px) {
   .news { padding: 72px 20px; }
   .news-head { margin-bottom: 28px; }
