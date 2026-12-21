@@ -187,3 +187,11 @@ body .zp-works .zpw-hero .zpw-catch{font-size:clamp(30px,9vw,48px)}
 .zp-works .zpw-sec h2.zps-br{font-size:clamp(24px,8vw,46px);line-height:1.4}
 .zp-works .zpw-sec h2.zps-br span{display:block}
 }
+
+/* 相談導線の見出し：スマホだけ別の文言にする 2026-12-21 */
+.zp-works .zps-sw .zps-sp{display:none}
+@media(max-width:768px){
+.zp-works .zpw-cta h2.zps-sw{font-size:clamp(24px,9vw,56px);white-space:nowrap}
+.zp-works .zps-sw .zps-pc{display:none}
+.zp-works .zps-sw .zps-sp{display:inline}
+}
