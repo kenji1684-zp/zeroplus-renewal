@@ -170,4 +170,4 @@ body .zp-works .zpw-hero .zpw-catch{font-size:clamp(30px,9vw,48px)}
 
 /* 相談導線の見出し：PCは1行、スマホは指定位置で改行 2026-12-21 */
 .zp-works .zpw-cta h2.zps-oneline{font-size:clamp(30px,4.8vw,64px);white-space:nowrap}
-@media(max-width:768px){.zp-works .zpw-cta h2.zps-oneline{font-size:clamp(24px,8.2vw,52px);line-height:1.4}.zp-works .zpw-cta h2.zps-oneline span{display:block}}
+@media(max-width:768px){.zp-works .zpw-cta h2.zps-oneline{font-size:clamp(24px,8.2vw,52px);line-height:1.4}.zp-works .zpw-cta h2.zps-oneline span{display:block;text-align:center}}
