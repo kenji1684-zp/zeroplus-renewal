@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>徳島のMEO対策・ホームページ制作実績｜142拠点の支援事例｜ZERO PLUS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=202612211827">
+<link rel="stylesheet" href="assets/css/style.css?v=202612211835">
 </head>
 <body>
 <style>
@@ -81,6 +81,9 @@
 .zp-works .zpw-cta p{color:var(--fg55);font-size:14px;margin-top:14px}
 .zp-works .zpw-cta .zpw-wrap,.zp-works .zpw-cta h2{text-align:center} /* 相談ボタンを中央に 2026-12-21 */
 @media(max-width:640px){.zp-works .zpw-cta h2{font-size:clamp(24px,8.2vw,48px)}} /* スマホで見出しを1行に */
+.zp-works .zpw-cta .zpw-ctab{text-align:center}.zp-works .zpw-ctab[hidden]{display:none}
+.zp-works .zpw-cta h2.zpw-oneline{font-size:clamp(30px,4.8vw,64px);white-space:nowrap}
+@media(max-width:768px){.zp-works .zpw-cta h2.zpw-oneline{font-size:clamp(24px,8.2vw,52px);line-height:1.4}.zp-works .zpw-cta h2.zpw-oneline span{display:block;text-align:center}}
 .zp-works .zpw-btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);padding:18px 44px;font-size:14px;font-weight:500;margin-top:36px;transition:opacity .3s}
 .zp-works .zpw-btn:hover{opacity:.85}
 @media(max-width:960px){
@@ -762,8 +765,18 @@ body .zp-works .zpw-hero .zpw-catch{font-size:clamp(24px,7.6vw,48px)}
 <!-- CTA -->
 <section class="zpw-cta">
   <div class="zpw-wrap">
-    <h2 class="zpw-bebas">MEO対策万全ですか？</h2>
-    <a class="zpw-btn" href="https://zeroplustokushima.co.jp/contact/">無料MEO診断を申し込む <span>→</span></a>
+        <div class="zpw-ctab" data-cta="meo">
+      <h2 class="zpw-bebas">MEO対策万全ですか？</h2>
+      <a class="zpw-btn" href="contact.html">無料MEO診断を申し込む <span>→</span></a>
+    </div>
+    <div class="zpw-ctab" data-cta="web" hidden>
+      <h2 class="zpw-bebas zpw-oneline"><span>ホームページのこと、</span><span>まずはご相談を。</span></h2>
+      <a class="zpw-btn" href="contact.html">ホームページ制作の無料相談 <span>→</span></a>
+    </div>
+    <div class="zpw-ctab" data-cta="ads" hidden>
+      <h2 class="zpw-bebas zpw-oneline"><span>Web広告、</span><span>始めてみませんか？</span></h2>
+      <a class="zpw-btn" href="contact.html">Web広告の無料相談 <span>→</span></a>
+    </div>
   </div>
 </section>
 </div>
@@ -858,6 +871,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (p) p.hidden = !on;
     });
     if (!found) return show("meo", false);
+    document.querySelectorAll(".zp-works .zpw-ctab").forEach(function (c) { c.hidden = c.dataset.cta !== key; });
     if (push && history.replaceState) history.replaceState(null, "", "#" + key);
   }
   tabs.forEach(function (t, i) {
@@ -879,7 +893,7 @@ document.addEventListener("DOMContentLoaded", function () {
 /* WORKS-TABS-JS:END */
 </script>
 
-<script src="assets/js/main.js?v=202612211827"></script>
-<script src="js/review.js?v=202612211827" defer></script>
+<script src="assets/js/main.js?v=202612211835"></script>
+<script src="js/review.js?v=202612211835" defer></script>
 </body>
 </html>
