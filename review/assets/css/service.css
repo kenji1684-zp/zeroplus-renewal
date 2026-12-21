@@ -172,3 +172,11 @@ body .zp-works .zpw-hero .zpw-catch{font-size:clamp(30px,9vw,48px)}
 .zp-works .zpw-cta h2.zps-oneline{font-size:clamp(30px,4.8vw,64px);white-space:nowrap}
 @media(max-width:768px){.zp-works .zpw-cta h2.zps-oneline{font-size:clamp(24px,8.2vw,52px);line-height:1.4}.zp-works .zpw-cta h2.zps-oneline span{display:block;text-align:center}}
 .zp-works .zpw-cta .zpw-wrap,.zp-works .zpw-cta h2{text-align:center} /* 相談ボタンを中央に 2026-12-21 */
+
+/* システム開発「ウェイトピア」の見出し：スマホは製品名の前で改行し、製品名に赤い下線 2026-12-21 */
+.zp-works .zps-name i{font-style:normal}
+@media(max-width:768px){
+.zp-works .zpw-sec h2.zps-name{font-size:clamp(24px,8vw,46px);line-height:1.4}
+.zp-works .zps-name .zps-name-w{display:table;margin-top:6px;padding-bottom:4px;border-bottom:4px solid var(--red)}
+.zp-works .zps-name i{display:none}
+}
