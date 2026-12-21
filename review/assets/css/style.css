@@ -983,7 +983,7 @@ img { max-width: 100%; }
 /* ===== 主要取引先 2026-12-21 ===== */
 .partners { padding: 8px 48px 96px; }
 .partners-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; list-style: none; }
-.partners-list a { display: flex; align-items: center; justify-content: center; height: 132px; padding: 20px 22px; text-decoration: none; border: 1px solid rgba(247,245,242,.22); border-radius: 8px; transition: transform .3s, border-color .3s; }
+.partners-list .partner { display: flex; align-items: center; justify-content: center; height: 132px; padding: 20px 22px; text-decoration: none; border: 1px solid rgba(247,245,242,.22); border-radius: 8px; transition: transform .3s, border-color .3s; }
 .partners-list a:hover { transform: translateY(-4px); border-color: var(--red); }
 .partners-list .is-white { background: #fff; }
 .partners-list .is-black { background: #000; }
@@ -993,6 +993,6 @@ img { max-width: 100%; }
 @media (max-width: 768px) {
   .partners { padding: 0 20px 64px; }
   .partners-list { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  .partners-list a { height: 104px; padding: 14px 16px; }
+  .partners-list .partner { height: 104px; padding: 14px 16px; }
   .partners-list span { font-size: 14px; }
 }
