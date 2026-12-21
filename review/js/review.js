@@ -34,6 +34,9 @@
   // ページが増えたらここに1行追加してください [ファイル名(静的), URL(WordPress), 表示名]
   var PAGES_ALL = [
     ['index.html', '/', 'トップページ'],
+    ['meo.html', '/meo/', 'MEO対策'],
+    ['web.html', '/web/', 'ホームページ制作'],
+    ['system.html', '/system/', 'システム開発'],
     ['works.html', '/works/', '実績紹介'],
     ['contact.html', '/contact/', 'お問い合わせ・無料相談'],
     ['privacy.html', '/privacy/', 'プライバシーポリシー']

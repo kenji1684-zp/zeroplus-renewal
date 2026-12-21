@@ -3,28 +3,25 @@
 <head>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>無料相談・お問い合わせ | 株式会社ZERO PLUS</title>
-<meta name="description" content="株式会社ZERO PLUSへの無料相談・お問い合わせフォーム。">
-<meta name="theme-color" content="#0d0d0d">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>無料相談・お問い合わせ｜徳島のWeb集客・MEO対策 ZERO PLUS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=202612211339">
 </head>
-<body class="page-contact">
+<body>
 <main id="zeroplus-top" class="contact-page">
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 <!-- HEADER -->
 <header>
-<a class="logo" href="index.html"><img alt="ZEROPLUS" class="logo-img" src="images/logo.png"/></a>
+<a class="logo" href="index.html"><img alt="ZEROPLUS" class="logo-img" src="assets/images/logo.png"/></a>
 <nav>
 <a href="index.html#services">サービス</a>
-<a href="index.html#about">私たちについて</a>
+<a href="meo.html">MEO対策</a>
+<a href="web.html">ホームページ制作</a>
+<a href="system.html">システム開発</a>
 <a href="works.html">実績紹介</a>
 <a href="index.html#company">会社概要</a>
-<a href="index.html#access">アクセス</a>
 <a class="nav-cta" href="contact.html">無料相談</a>
 </nav>
 <button aria-label="メニューを開く" class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
@@ -33,19 +30,8 @@
 <section class="contact-form-sec">
 <div class="contact-form-inner">
 <p class="section-label reveal">Contact</p>
-<h2 class="section-title reveal">無料相談<br/>フォーム</h2>
+<h1 class="section-title reveal">無料相談<br/>フォーム</h1>
 
-<!-- 送信完了表示（?sent=1 のとき js/contact.js で表示） -->
-
-<div class="form-thanks reveal" id="formThanks" hidden>
-<p class="thanks-num">✓</p>
-<h3>送信が完了しました</h3>
-<p>お問い合わせありがとうございます。<br/>内容を確認のうえ、担当者より2営業日以内にご連絡いたします。</p>
-<a class="btn-primary" href="index.html">TOPへ戻る</a>
-</div>
-
-<!-- フォーム本体 -->
-<div id="formWrap">
 
 <!-- STEP INDICATOR -->
 <div class="wiz-steps reveal">
@@ -54,9 +40,8 @@
 <span class="wiz-step" data-ind="2"><em>02</em>お客様情報</span>
 </div>
 
-<form action="https://zeroplustokushima.co.jp/wp-admin/admin-post.php" id="zpContactForm" method="post" novalidate>
+<form action="#" id="zpContactForm" method="post" novalidate>
 <input name="action" type="hidden" value="zeroplus_contact"/>
-<!-- 本番(WordPress)ではここに nonce が自動出力されます -->
 <input class="zp-hp" name="zp_website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true"/>
 <input id="zpCategory" name="zp_category" type="hidden"/>
 <input id="zpServices" name="zp_services" type="hidden"/>
@@ -155,23 +140,81 @@
 </div>
 </form>
 
-</div><!-- /#formWrap -->
 </div>
 </section>
 
 <footer>
-<a class="footer-logo" href="index.html"><img alt="ZEROPLUS" class="logo-img" src="images/logo.png"/></a>
+<a class="footer-logo" href="index.html"><img alt="ZEROPLUS" class="logo-img" src="assets/images/logo.png"/></a>
 <div class="footer-links">
+<a href="meo.html">MEO対策</a>
+<a href="web.html">ホームページ制作</a>
+<a href="system.html">システム開発</a>
+<a href="works.html">実績紹介</a>
 <a href="privacy.html">プライバシーポリシー</a>
 <a href="contact.html">お問い合わせ</a>
 </div>
-<p class="footer-copy">© 2024 株式会社ZERO PLUS. All rights reserved.</p>
+<p class="footer-copy">© 2024 株式会社ZERO PLUS（ゼロプラス）. All rights reserved.</p>
 </footer>
 </main>
 
-
-<script src="js/main.js"></script>
-<script src="js/contact.js"></script>
-<script src="js/review.js?v=202612011825" defer></script>
+<script>
+(function(){
+  // chips
+  document.querySelectorAll('.chip-group').forEach(function(g){
+    var multi = g.dataset.multi === '1';
+    var hidden = document.getElementById(g.dataset.target);
+    g.querySelectorAll('.chip').forEach(function(c){
+      c.addEventListener('click', function(){
+        if (multi) { c.classList.toggle('sel'); }
+        else { g.querySelectorAll('.chip').forEach(function(x){ x.classList.remove('sel'); }); c.classList.add('sel'); }
+        var vals = [].map.call(g.querySelectorAll('.chip.sel'), function(x){ return x.textContent.trim(); });
+        if (hidden) hidden.value = vals.join('、');
+        g.closest('.field-block').classList.remove('has-err');
+      });
+    });
+  });
+  // step nav
+  var s1 = document.getElementById('step1'), s2 = document.getElementById('step2');
+  var inds = document.querySelectorAll('.wiz-step');
+  var to2 = document.getElementById('toStep2');
+  if (to2) to2.addEventListener('click', function(){
+    var ok = true;
+    ['zpCategory','zpServices','zpTiming'].forEach(function(id){
+      var el = document.getElementById(id);
+      var fb = document.querySelector('.chip-group[data-target="'+id+'"]').closest('.field-block');
+      if (!el.value) { fb.classList.add('has-err'); ok = false; }
+    });
+    if (!ok) return;
+    s1.classList.remove('on-step'); s2.classList.add('on-step');
+    inds[0].classList.remove('is-active'); inds[1] && inds[1].classList.add('is-active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+  var back = document.getElementById('backStep1');
+  if (back) back.addEventListener('click', function(){
+    s2.classList.remove('on-step'); s1.classList.add('on-step');
+    inds[1] && inds[1].classList.remove('is-active'); inds[0].classList.add('is-active');
+  });
+  // submit validation
+  var form = document.getElementById('zpContactForm');
+  if (form) form.addEventListener('submit', function(e){
+    var ok = true;
+    form.querySelectorAll('[data-required]').forEach(function(inp){
+      var row = inp.closest('.form-row');
+      var bad = !inp.value.trim();
+      if (inp.type === 'email' && !bad) bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value);
+      if (inp.type === 'tel' && !bad) bad = !/^[0-9０-９+()\-\s]{9,}$/.test(inp.value);
+      row.classList.toggle('has-err', bad);
+      if (bad) ok = false;
+    });
+    var pv = document.getElementById('privacy');
+    document.getElementById('privacyRow').classList.toggle('has-err', !pv.checked);
+    if (!pv.checked) ok = false;
+    if (!ok) e.preventDefault();
+  });
+})();
+</script>
+<script src="assets/js/main.js?v=202612211339"></script>
+<script>document.addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();alert("確認用サイトのため送信されません");},true);</script>
+<script src="js/review.js?v=202612211339" defer></script>
 </body>
 </html>
