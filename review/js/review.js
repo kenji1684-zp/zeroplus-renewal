@@ -1,19 +1,14 @@
 /* ============================================================
-   修正指示モード  ZEROPLUS版（zeroplustokushima.co.jp）  2026-12-01
-   ※ エコリース版（ecoReview）をベースに ZEROPLUS 用に調整
-   使い方：URL の末尾に ?review を付けて開く（例 …/works/?review）
-     ・直したい場所をクリック（スマホはタップ）→ 指示を書いて「保存」
-     ・ページを移動しても指示は残る（このブラウザに保存）
-     ・「まとめてコピー」→ ジャービス（Claude）や LINE・メールに貼り付け
-   終了：ツールバーの「終了」、または URL に ?review=off
-   動く場所：
-     ・GitHub Pages の確認用（tools/build-github-preview.py が確認用にだけ追加）
-     ・WordPress 本番（wordpress/functions-review.php を入れた場合。?review を付けた人にだけ読み込まれる）
+   修正指示モード  ZEROPLUS版  2026-12-21
+   ・直したい場所をクリック（スマホはタップ）→ 指示を書いて「保存」
+   ・ページを移動しても指示は残る（このブラウザに保存）
+   ・「まとめてコピー」→ ジャービス（Claude）に貼り付け
+   動く場所：確認用サイト（?review）／本番サイト（管理画面にログイン中のみ。inc/zp-review.php が読み込む）
    ============================================================ */
 (function () {
   'use strict';
   var KEY = 'zpReview.v1', ON = 'zpReview.on', WHO = 'zpReview.name';
-  // WordPress側（PHP）がページ移動後も読み込めるよう、cookie にも ON を記録
+  // サーバー側（PHP）がページ移動後も読み込めるよう、cookie にも ON を記録
   function ck(on) { try { document.cookie = 'zpReview=' + (on ? '1; max-age=2592000' : '; max-age=0') + '; path=/; SameSite=Lax'; } catch (e) {} }
   var qs = location.search;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
@@ -27,11 +22,12 @@
   function load() { try { mem = JSON.parse(ls(KEY) || '[]') || []; } catch (e) { mem = []; } return mem; }
   function save() { ls(KEY, JSON.stringify(mem)); }
   load();
-  // 静的HTML（GitHub Pages・ローカル確認）か、WordPress本番かを自動判定
+  // 静的HTML（GitHub Pages・ローカル確認）か、本番サイトかを自動判定
   var STATIC = location.protocol === 'file:' || /github\.io$/.test(location.hostname) || /\.html?$/.test(location.pathname);
   var PAGE = STATIC ? (location.pathname.split('/').pop() || 'index.html') : (location.pathname.replace(/index\.php$/, '') || '/');
   // サイトマップの全ページ（ツールバーの「ページ移動」に表示）
-  // ページが増えたらここに1行追加してください [ファイル名(静的), URL(WordPress), 表示名]
+  // ページが増えたらここに1行追加してください [ファイル名(静的), URL(本番), 表示名]
+  // 本番では管理画面の固定ページから自動で作られる（window.zpReviewCfg.pages）
   var PAGES_ALL = [
     ['index.html', '/', 'トップページ'],
     ['meo.html', '/meo/', 'MEO対策'],
@@ -41,9 +37,11 @@
     ['contact.html', '/contact/', 'お問い合わせ・無料相談'],
     ['privacy.html', '/privacy/', 'プライバシーポリシー']
   ];
-  var PAGES = PAGES_ALL.map(function (p) { return [STATIC ? p[0] : p[1], p[2]]; });
+  var CFG = window.zpReviewCfg || {};
+  var PAGES = !STATIC && CFG.pages && CFG.pages.length ? CFG.pages : PAGES_ALL.map(function (p) { return [STATIC ? p[0] : p[1], p[2]]; });
   function pageTitle() {
     if (PAGE === 'index.html' || PAGE === '/') return 'トップページ';
+    for (var i = 0; i < PAGES.length; i++) if (PAGES[i][0] === PAGE) return PAGES[i][1];
     var t = (document.title || '').split(/[｜|]/)[0].trim();
     return t || PAGE;
   }
@@ -162,7 +160,11 @@
     'html.rv-pick, html.rv-pick *{cursor:crosshair!important}' +
     'html.rv-pick .rv-ui, html.rv-pick .rv-ui *{cursor:auto!important}' +
     'html.rv-pick .rv-ui button{cursor:pointer!important}' +
-    '#wpadminbar ~ .rv-panel{top:44px}' +
+    'html.rv-pick #wpadminbar, html.rv-pick #wpadminbar *{cursor:pointer!important}' +
+    '.admin-bar .rv-panel{top:44px}.admin-bar .rv-toast{top:50px}' +
+    '.rv-panel header,.rv-panel footer{position:static!important;background:none!important;flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;backdrop-filter:none!important}' +
+    '.rv-panel header{padding:12px 14px!important}.rv-panel footer{padding:10px 14px!important}' +
+    '.rv-panel header::before,.rv-panel header::after,.rv-panel footer::before{content:none!important}' +
     '@media(max-width:600px){.rv-bar{left:8px;right:8px;bottom:8px;gap:4px;padding:6px;flex-wrap:wrap}.rv-bar select.rv-go{flex:1 1 100%;max-width:none;order:-1}.rv-bar button{padding:8px 8px;font-size:12px;white-space:nowrap}.rv-bar .ttl{padding:0 2px}.rv-pop{left:8px!important;right:8px;width:auto}.rv-pop textarea{min-height:72px;font-size:16px}.rv-bar .ttl span{display:none}.rv-panel{left:8px;right:8px;top:8px;width:auto;bottom:70px}}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -244,7 +246,7 @@
   /* ---------- ハイライト ---------- */
   function target(e) {
     var el = e.target;
-    if (!el || el.closest('.rv-ui')) return null;
+    if (!el || el.closest('.rv-ui,#wpadminbar')) return null;
     // 図（SVG）の中は、文字やパーツ単位で選べるようにする（図全体は枠の余白部分をクリック）
     if (el.closest('svg') && el.tagName.toLowerCase() !== 'svg') {
       var part = el.closest('text') || el.closest('g[class],g[data-i]') || el.closest('g');
@@ -266,13 +268,13 @@
 
   function block(e) {
     if (!picking) return;
-    if (e.target.closest && e.target.closest('.rv-ui')) return;
+    if (e.target.closest && e.target.closest('.rv-ui,#wpadminbar')) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
   }
   ['mousedown', 'mouseup', 'pointerdown', 'pointerup', 'submit'].forEach(function (ev) { document.addEventListener(ev, block, true); });
   document.addEventListener('click', function (e) {
     if (!picking) return;
-    if (e.target.closest && e.target.closest('.rv-ui')) return;
+    if (e.target.closest && e.target.closest('.rv-ui,#wpadminbar')) return;
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     if (pop) { closePop(); return; }
     var t = target(e); if (!t) return;
@@ -429,7 +431,7 @@
     if (a === 'list') togglePanel();
     if (a === 'copy') copyAll();
     if (a === 'exit') {
-      if (confirm('修正指示モードを終了します。\n（書いた指示はこのブラウザに残ります。もう一度 ?review を付けて開くと続きから使えます）')) {
+      if (confirm('修正指示モードを終了します。\n（書いた指示はこのブラウザに残ります。' + (STATIC ? 'もう一度 ?review を付けて開く' : '管理画面の「修正指示モード」からもう一度起動する') + 'と続きから使えます）')) {
         ls(ON, null); ck(false); location.href = location.pathname + '?review=off' + location.hash;
       }
     }
