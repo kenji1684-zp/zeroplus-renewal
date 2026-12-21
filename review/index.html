@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>徳島のMEO対策・ホームページ制作・AI導入支援｜株式会社ZERO PLUS</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=202612211444">
+<link rel="stylesheet" href="assets/css/style.css?v=202612211458">
 </head>
 <body>
 <main id="zeroplus-top">
@@ -252,7 +252,41 @@
 
 
 </main>
-<script src="assets/js/main.js?v=202612211444"></script>
-<script src="js/review.js?v=202612211444" defer></script>
+<aside class="news-pop" id="newsPop" data-id="3001" data-sec="5" aria-label="最新のお知らせ" hidden>
+<a href="news-1.html">
+<span class="news-pop-h">NEWS</span>
+<span class="news-meta"><time datetime="2026-12-21">2026.12.21</time><span class="news-cat">Info</span></span>
+<span class="news-pop-t">待ち時間表示システム「ウェイトピア」の紹介ページを公開しました</span>
+<span class="news-pop-m">詳しく見る <span aria-hidden="true">→</span></span>
+</a>
+<button type="button" class="news-pop-x" aria-label="お知らせを閉じる">×</button>
+</aside>
+<script>
+(function () {
+  var el = document.getElementById('newsPop'); if (!el) return;
+  var KEY = 'zpNewsPop', id = el.getAttribute('data-id'), left = el.getAttribute('data-sec') * 1000, timer, from, shown = false;
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  if (get(KEY) === id && get('zpReview.on') !== '1') return;
+  function hide() { clearTimeout(timer); shown = false; el.classList.remove('on'); setTimeout(function () { el.hidden = true; }, 900); }
+  function run() { if (!shown) return; clearTimeout(timer); from = Date.now(); timer = setTimeout(hide, left); }
+  function pause() { if (!shown) return; clearTimeout(timer); left = Math.max(1500, left - (Date.now() - from)); }
+  function show() {
+    el.hidden = false; void el.offsetWidth; el.classList.add('on'); shown = true;
+    try { localStorage.setItem(KEY, id); } catch (e) {}
+    from = Date.now(); left += 800; // ふわっと出る時間を足す
+    if (!el.matches(':hover')) timer = setTimeout(hide, left);
+  }
+  el.addEventListener('mouseenter', pause); el.addEventListener('mouseleave', run);
+  el.addEventListener('focusin', pause); el.addEventListener('focusout', run);
+  el.querySelector('.news-pop-x').addEventListener('click', hide);
+  function start() {
+    if (document.hidden) { document.addEventListener('visibilitychange', start, { once: true }); return; }
+    setTimeout(show, 1000);
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+</script>
+	<script src="assets/js/main.js?v=202612211458"></script>
+<script src="js/review.js?v=202612211458" defer></script>
 </body>
 </html>
