@@ -34,6 +34,7 @@
     ['web.html', '/web/', 'ホームページ制作'],
     ['system.html', '/system/', 'システム開発'],
     ['works.html', '/works/', '実績紹介'],
+    ['news.html', '/news/', 'お知らせ'],
     ['contact.html', '/contact/', 'お問い合わせ・無料相談'],
     ['privacy.html', '/privacy/', 'プライバシーポリシー']
   ];
