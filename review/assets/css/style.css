@@ -864,3 +864,36 @@ img { max-width: 100%; }
 
 /* 5枚目のサービスカード（システム開発）は横幅いっぱい 2026-12-10 */
 .services-grid .service-card:nth-child(odd):last-child { grid-column: 1 / -1; }
+
+/* ===== 対応業種：見出し拡大＋右から左への自動スクロール 2026-12-21 ===== */
+.industries { overflow: hidden; }
+.industries-title {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 32px; font-weight: 700; line-height: 1.4;
+  letter-spacing: 0.08em;
+}
+.industry-marquee { margin: 0 -48px; overflow: hidden; }
+.industry-track { display: flex; width: max-content; animation: zpIndustry 80s linear infinite; }
+.industry-list { display: flex; flex: none; margin: 0; padding: 0; list-style: none; }
+.industry-list li {
+  flex: none; white-space: nowrap;
+  font-size: 26px; font-weight: 500; line-height: 1.6;
+  letter-spacing: 0.04em; color: var(--white, #f7f5f2);
+}
+.industry-list li::after { content: '/'; margin: 0 28px; color: var(--red); font-weight: 300; }
+.industry-marquee:hover .industry-track { animation-play-state: paused; }
+@keyframes zpIndustry { to { transform: translate3d(-50%, 0, 0); } }
+@media (max-width: 768px) {
+  .industries-title { font-size: 24px; margin-bottom: 24px; }
+  .industry-marquee { margin: 0 -20px; }
+  .industry-track { animation-duration: 60s; }
+  .industry-list li { font-size: 19px; }
+  .industry-list li::after { margin: 0 18px; }
+}
+/* 端末側で「動きを減らす」設定の人には、止めて折り返しで表示 */
+@media (prefers-reduced-motion: reduce) {
+  .industry-marquee { margin: 0; }
+  .industry-track { animation: none; width: auto; }
+  .industry-list { flex-wrap: wrap; flex: 1 1 auto; }
+  .industry-list[aria-hidden] { display: none; }
+}
